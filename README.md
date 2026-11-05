@@ -25,5 +25,5 @@ The first vendor is my own shop:
 The other two vendors are copied from classmates and are credited by their
 matric-number prefixes:
 
-- **The Savory Bakery** — classmate `2413839`
-- **Ayam Gepuk King** — classmate `2411601`
+- **The Savory Bakery** — classmate `2413839` Areez Farhan
+- **Ayam Gepuk King** — classmate `2411601` Raja Muhammad Annas
