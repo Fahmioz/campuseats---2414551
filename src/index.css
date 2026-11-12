@@ -151,6 +151,8 @@ a.card:hover { border-color: var(--green-light); }
   display: inline-block; margin: 0.25rem 0; padding: 0.15rem 0.6rem;
   background: #fff4e0; color: #7a4b00; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
 }
+.order-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.6rem; }
+.order-actions input { width: auto; }
 
 /* Week 9: an installable app must fit a phone screen */
 @media (max-width: 640px) {

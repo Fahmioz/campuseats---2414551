@@ -32,3 +32,9 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I asked for: Help implementing Lab 5 Firebase setup and authentication, fix connection with firebase error, help adding forgot password feature
 - What I kept, changed or rejected, and why: I kept the Firebase configuration, email/password authentication
 - One thing the AI got wrong and how I fixed it: The first dependency edit duplicated the Firebase entry after npm added it automatically. I removed the duplicate and verified the lockfile, lint, and production build.
+
+## Week 6
+- Tool(s): Claude, ChatGPT, Gemini
+- What I asked for: Help with Firebase and fixing bugs in my Firestore code.
+- What I kept, changed or rejected, and why: I kept the fixes that helped my app work with Firestore.
+- One thing the AI got wrong and how I fixed it: I fixed some bugs in the Firestore listeners and checked that the app still built.

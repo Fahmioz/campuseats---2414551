@@ -1,6 +1,6 @@
 import { Link, useParams, useSearchParams } from 'react-router'
 import { useEffect, useState } from 'react'
-import { useVendors } from '../hooks/useVendors.js'
+import { useVendor } from '../hooks/useVendor.js'
 import MenuList from '../components/MenuList.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
 import { useAuth } from '../hooks/useAuth.js'
@@ -9,22 +9,17 @@ function VendorPage() {
   const { id } = useParams()
   const [params, setParams] = useSearchParams()
   const { user, loading: authLoading } = useAuth()
-  const [category, setCategory] = useState('')
-  const { vendors, loading, error, reload } = useVendors()
+  const [category, setCategory] = useState(() => params.get('cat') ?? '')
+  const { vendor, menu, categories, loading, error } = useVendor(id, category)
 
   useEffect(() => {
     async function loadPreferredCategory() {
       await Promise.resolve()
       if (authLoading) return
 
-      const urlCategory = params.get('cat')
-      if (urlCategory) {
+      const urlCategory = params.get('cat') ?? ''
+      if (urlCategory || !user) {
         setCategory(urlCategory)
-        return
-      }
-
-      if (!user) {
-        setCategory('')
         return
       }
 
@@ -38,9 +33,7 @@ function VendorPage() {
   }, [authLoading, params, setParams, user])
 
   if (loading) return <Loading />
-  if (error) return <ErrorMessage message={error} onRetry={reload} />
-
-  const vendor = vendors.find((v) => v.id === id)
+  if (error) return <ErrorMessage message={error} onRetry={() => window.location.reload()} />
 
   if (!vendor) {
     return (
@@ -54,11 +47,7 @@ function VendorPage() {
     )
   }
 
-  const categories = ['All', ...new Set(vendor.menu.map((item) => item.category))]
-  let items = vendor.menu
-  if (category) {
-    items = items.filter((item) => item.category === category)
-  }
+  const items = menu.map((item) => ({ ...item, vendorId: id, vendorName: vendor.name }))
 
   return (
     <section>
@@ -66,7 +55,7 @@ function VendorPage() {
       <h2 className="section-title">{vendor.name}</h2>
       <p className="muted">{vendor.location} · {vendor.openHours}</p>
       <div className="category-filters">
-        {categories.map((cat) => (
+        {['All', ...categories].map((cat) => (
           <button
             key={cat}
             type="button"
