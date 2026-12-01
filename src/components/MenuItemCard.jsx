@@ -1,6 +1,7 @@
 function MenuItemCard({ item, onAdd }) {
   return (
     <article className="card menu-item-card">
+      {item.photoUrl && <img className="photo" src={item.photoUrl} alt={item.name} />}
       <div className="thumb-container">
         <div className="thumb" aria-hidden="true">
           {item.name.charAt(0)}
