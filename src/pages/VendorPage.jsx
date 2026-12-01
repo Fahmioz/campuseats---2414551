@@ -47,7 +47,12 @@ function VendorPage() {
     )
   }
 
-  const items = menu.map((item) => ({ ...item, vendorId: id, vendorName: vendor.name }))
+  const items = menu.map((item) => ({
+    ...item,
+    vendorId: id,
+    vendorName: vendor.name,
+    vendorOwnerUid: vendor.ownerUid ?? null,
+  }))
 
   return (
     <section>

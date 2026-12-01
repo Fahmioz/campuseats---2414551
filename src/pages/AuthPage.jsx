@@ -9,6 +9,7 @@ import {
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { auth } from '../firebase.js'
+import { ensureUserProfile } from '../services/users.js'
 
 const ERROR_MESSAGES = {
   'auth/email-already-in-use': 'An account already exists for this email.',
@@ -45,6 +46,7 @@ function AuthPage({ mode }) {
       if (isRegister) {
         const credential = await createUserWithEmailAndPassword(auth, email.trim(), password)
         await updateProfile(credential.user, { displayName: name.trim() })
+        await ensureUserProfile(credential.user, name.trim())
       } else {
         await signInWithEmailAndPassword(auth, email.trim(), password)
       }

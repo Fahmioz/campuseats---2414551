@@ -38,3 +38,9 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I asked for: Help with Firebase and fixing bugs in my Firestore code.
 - What I kept, changed or rejected, and why: I kept the fixes that helped my app work with Firestore.
 - One thing the AI got wrong and how I fixed it: I fixed some bugs in the Firestore listeners and checked that the app still built.
+
+## Week 7
+- Tool(s): ChatGPT, Gemini, Deepseek, Copilot
+- What I asked for: Help with profiles and roles, Firestore security rules, Firestore Setting, and the optional five-minute order-edit limit and sequential vendor status transitions.
+- What I kept, changed or rejected, and why: I kept the profile, role-based routes, vendor workflow, order updates, menu management, and the stretch rules. The Rules Playground allowed `Preparing` to `Ready` and denied skipped and backward transitions. The Console denied creation of temporary test documents, so the five-minute allowed/expired cases remain unverified; the rules were not published.
+- One thing the AI got wrong and how I fixed it: Wrong Explanation Of How to do firestore security, had to switch ai model to fix the problem

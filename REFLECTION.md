@@ -22,3 +22,33 @@ The orders collection is top-level because orders belong to users and need to be
 3. Your personal feature: which Firestore path and fields hold its data, and which line of your code reads it?
 My personal feature is category filtering, so the category value is stored in each menu document at `vendors/{vendorId}/menu/{itemId}` under the `category` field. The live filtered query is created in `src/services/vendors.js` with `query(menuRef, where('category', '==', category))`. When “All” is selected, the query uses the full menu collection instead.
 
+# Week 7 reflection
+
+1. Copy one rule from `firestore.rules` and explain it line by line: who is allowed, and which condition stops everyone else.
+
+```text
+match /menu/{itemId} {
+  allow read: if true;
+  allow write: if isAdmin()
+    || (signedIn() && vendorOwner(vendorId) == request.auth.uid);
+}
+```
+
+The `match` line applies this rule to each menu item inside a vendor's menu subcollection. `allow read: if true` means anyone can browse menu items. The first write option allows an admin to manage menu items. The other write option requires a signed-in user whose Firebase UID matches the vendor's `ownerUid`. A student or another non-owner fails both write checks, so they cannot change a menu item's price or category.
+
+2. For users, vendors, menu and orders: who can read and who can write each one, according to your rules?
+
+Users: A user can read their own profile, and admins can read any profile. A signed-in user can create their own profile, but only with the student role. Only admins can change roles or delete user profiles.
+
+Vendors: Approved vendor docs can be read, and the shop's owner or an admin can also read them. Only admins can create or delete vendor docs. The owner can update their own vendor info, as long as they don't change the ownerUid or approval status.
+
+Menu: Anyone can read menu items (if true). Only an admin or that specific vendor's owner can write to them.
+
+Orders: A student can read their own orders, the vendor owner can read orders for their shop, and admins can read them. A signed-in user can create an order for themselves if the initial status is Received and the vendor owner matches. For updates, vendors can only update the status, while students can only update the pickup time while the order is still Received. Students can only delete their own order while the status is Received.
+
+3. Why is hiding the vendor buttons in React not enough to stop a student changing a menu price? What actually stops it?
+
+Hiding buttons in React just hides them on the screen so it doesn't actually lock down the database. Someone could open browser dev tools, inspect the code or network/SDK calls, or send requests straight to Firestore and still try to update a document.
+
+What actually stops them is Firestore's server-side security rules. Every time a write hits Firestore, it checks the rule on the backend. Since the menu write rule only passes for an admin or the vendor whose UID matches vendorOwner(vendorId), a student's write request gets rejected even if they bypass the UI.
+
