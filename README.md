@@ -1,7 +1,7 @@
 # CAMPUSEAT
 ## Live
 
-[https://campuseats-2414551.web.app](https://campuseats-2414551.web.app)
+[https://campuseats-2414551.web.app]
 
 ## Vendor credits
 
