@@ -1,3 +1,4 @@
+import { lazy } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router'
 import { CartProvider } from './context/CartProvider.jsx'
 import Layout from './components/Layout.jsx'
@@ -9,10 +10,11 @@ import NotFoundPage from './pages/NotFoundPage.jsx'
 import AuthPage from './pages/AuthPage.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
 import RoleRoute from './components/RoleRoute.jsx'
-import SeedPage from './pages/SeedPage.jsx'
 import BecomeVendorPage from './pages/BecomeVendorPage.jsx'
-import AdminPage from './pages/AdminPage.jsx'
-import DashboardPage from './pages/DashboardPage.jsx'
+
+const DashboardPage = lazy(() => import('./pages/DashboardPage.jsx'))
+const AdminPage = lazy(() => import('./pages/AdminPage.jsx'))
+const SeedPage = lazy(() => import('./pages/SeedPage.jsx'))
 
 function App() {
   return (
