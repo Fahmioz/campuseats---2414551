@@ -1,16 +1,33 @@
 import { Link, useParams, useSearchParams } from 'react-router'
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useVendor } from '../hooks/useVendor.js'
 import MenuList from '../components/MenuList.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
 import { useAuth } from '../hooks/useAuth.js'
+import { filterByCategory } from '../features.js'
 
 function VendorPage() {
   const { id } = useParams()
   const [params, setParams] = useSearchParams()
   const { user, loading: authLoading } = useAuth()
   const [category, setCategory] = useState(() => params.get('cat') ?? '')
-  const { vendor, menu, categories, loading, error } = useVendor(id, category)
+  const { vendor, menu, loading, error } = useVendor(id)
+
+  const categories = useMemo(
+    () => [...new Set(menu.map((item) => item.category).filter(Boolean))].sort(),
+    [menu],
+  )
+  const filteredMenu = useMemo(() => filterByCategory(menu, category), [menu, category])
+  const items = useMemo(
+    () =>
+      filteredMenu.map((item) => ({
+        ...item,
+        vendorId: id,
+        vendorName: vendor?.name ?? '',
+        vendorOwnerUid: vendor?.ownerUid ?? null,
+      })),
+    [filteredMenu, id, vendor?.name, vendor?.ownerUid],
+  )
 
   useEffect(() => {
     async function loadPreferredCategory() {
@@ -46,13 +63,6 @@ function VendorPage() {
       </section>
     )
   }
-
-  const items = menu.map((item) => ({
-    ...item,
-    vendorId: id,
-    vendorName: vendor.name,
-    vendorOwnerUid: vendor.ownerUid ?? null,
-  }))
 
   return (
     <section>
