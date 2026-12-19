@@ -154,10 +154,10 @@ a.card:hover { border-color: var(--green-light); }
 .order-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.6rem; }
 .order-actions input { width: auto; }
 
-/* Week 9: an installable app must fit a phone screen */
-@media (max-width: 640px) {
+/* Lab 9 B1: the header wraps on a 390 px phone screen */
+@media (max-width: 600px) {
   .header { flex-wrap: wrap; gap: 0.5rem; padding: 0.75rem 1rem; }
-  .nav { flex-wrap: wrap; gap: 0.4rem 1rem; font-size: 0.95rem; }
+  .nav { flex-wrap: wrap; gap: 0.5rem 1rem; font-size: 0.95rem; }
   .container { padding: 1rem; }
 }
 
@@ -184,3 +184,4 @@ start; }
 .form input, .form select { padding: 0.5rem; border: 1px solid #c5cbd3; borderradius: 8px; font: inherit; }
 .field-error { color: #b3261e; font-size: 0.85rem; margin: 0; }
 .error { border-left: 4px solid #b3261e; }
+.install-btn { font-weight: 700; text-decoration: underline; }

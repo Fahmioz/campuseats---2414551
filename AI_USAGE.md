@@ -50,3 +50,9 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I asked for: Help explaning firebase,code and week 8 lab
 - What I kept, changed or rejected, and why: I kept the current CampusEats design, existing Firebase configuration, category filtering, and live shop. I added memoized menu rendering, stable cart callbacks and memoized context value, lazy-loaded Dashboard/Admin/Seed pages with Suspense, extracted checkout validation, extracted and tested category filtering, added Vitest and React Testing Library tests, added test/run/deploy scripts, and prepared Week 8 documentation. I did not make unrelated changes or run `npm audit fix`.
 - One thing the AI got wrong and how I fixed it: The initial read-only check examined the old one-chunk build; rerunning `npm run build` after the Lab 8 edits showed separate `DashboardPage` and `AdminPage` chunks. An initial Firebase check reported expired CLI credentials; after completing `firebase login --reauth`, `npm run deploy` succeeded. The live rendered shop, category filter, deep links, lazy chunks, tests, lint, and build output were checked. Automated registration, login, order creation, `/orders`, cancellation, and console-error checks passed; temporary test data was removed, and login + ordering were also tested on mobile.
+
+## Week 9
+- Tool(s): AI coding assistant
+- What I asked for: Help to do Week 9 lab for my app, make it installable and can open offline, and change the app icon.
+- What I kept, changed or rejected, and why: I kept most of the steps from the lab sheet and checked the app again after it was done.
+- One thing the AI got wrong and how I fixed it: The first icon design was not clear, so I changed it to a plate and spoon picture.

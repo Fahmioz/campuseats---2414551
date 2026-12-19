@@ -3,10 +3,12 @@ import { signOut } from 'firebase/auth'
 import { useCart } from '../hooks/useCart.js'
 import { auth } from '../firebase.js'
 import { useAuth } from '../hooks/useAuth.js'
+import { useInstallPrompt } from '../hooks/useInstallPrompt.js'
 
 function Header() {
   const { count } = useCart()
   const { user, role, loading } = useAuth()
+  const { canInstall, install } = useInstallPrompt()
 
   return (
     <header className="header">
@@ -14,6 +16,11 @@ function Header() {
         <h1 className="logo">CampusEats</h1>
       </NavLink>
       <nav className="nav">
+        {canInstall && (
+          <button type="button" className="link install-btn" onClick={install}>
+            Install app
+          </button>
+        )}
         <NavLink to="/" end>Vendors</NavLink>
         {!loading && user && (
           <>
